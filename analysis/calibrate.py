@@ -17,7 +17,6 @@ import argparse
 from pathlib import Path
 from typing import List
 
-import numpy as np
 import pandas as pd
 from scipy import stats
 
@@ -35,28 +34,33 @@ def calibration_runs(raw: pd.DataFrame, candidate_columns: List[str] = CANDIDATE
     return runs.join(candidates).reset_index()[["run", *candidate_columns, *runs.columns]]
 
 
+def compare_cells(runs: pd.DataFrame, reference: pd.DataFrame, columns: List[str] = COMPARED) -> pd.DataFrame:
+    """Two-sample KS test per grid cell of ``runs`` and per column against ``reference``."""
+    cells = runs[[sweep.CUSTOMERS, sweep.VARIANCE]].drop_duplicates().sort_values([sweep.CUSTOMERS, sweep.VARIANCE])
+    rows = []
+    for customers, variance in cells.itertuples(index=False):
+        ours = runs[(runs[sweep.CUSTOMERS] == customers) & (runs[sweep.VARIANCE] == variance)]
+        theirs = reference[(reference[sweep.CUSTOMERS] == customers) & (reference[sweep.VARIANCE] == variance)]
+        if ours.empty or theirs.empty:
+            raise ValueError(f"no runs for {customers:g} customers, variance {variance:g}")
+        for column in columns:
+            result = stats.ks_2samp(ours[column], theirs[column])
+            rows.append({sweep.CUSTOMERS: customers, sweep.VARIANCE: variance, "column": column,
+                         "ks_statistic": float(result.statistic), "p_value": float(result.pvalue)})
+    return pd.DataFrame(rows)
+
+
 def score(runs: pd.DataFrame, reference: pd.DataFrame,
           candidate_columns: List[str] = CANDIDATE_COLUMNS, alpha: float = 0.05) -> pd.DataFrame:
     """One row per candidate: mean KS distance per compared column and rejected tests."""
-    cells = runs[[sweep.CUSTOMERS, sweep.VARIANCE]].drop_duplicates().sort_values([sweep.CUSTOMERS, sweep.VARIANCE])
     rows = []
     for values, group in runs.groupby(candidate_columns, sort=True):
         row = dict(zip(candidate_columns, values))
-        distances = {column: [] for column in COMPARED}
-        rejected = 0
-        for customers, variance in cells.itertuples(index=False):
-            ours = group[(group[sweep.CUSTOMERS] == customers) & (group[sweep.VARIANCE] == variance)]
-            theirs = reference[(reference[sweep.CUSTOMERS] == customers) & (reference[sweep.VARIANCE] == variance)]
-            if ours.empty or theirs.empty:
-                raise ValueError(f"no runs for {customers:g} customers, variance {variance:g}")
-            for column in COMPARED:
-                result = stats.ks_2samp(ours[column], theirs[column])
-                distances[column].append(result.statistic)
-                rejected += result.pvalue < alpha
+        tests = compare_cells(group, reference)
         for column in COMPARED:
-            row[f"mean_ks_{column}"] = float(np.mean(distances[column]))
-        row["tests_rejected"] = int(rejected)
-        row["tests"] = len(cells) * len(COMPARED)
+            row[f"mean_ks_{column}"] = float(tests.loc[tests["column"] == column, "ks_statistic"].mean())
+        row["tests_rejected"] = int((tests["p_value"] < alpha).sum())
+        row["tests"] = len(tests)
         rows.append(row)
     return (pd.DataFrame(rows)
             .sort_values(["tests_rejected", f"mean_ks_{sweep.FINAL_STEP}"], kind="mergesort")
