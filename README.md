@@ -41,13 +41,13 @@ The analysis needs Python 3.10 or later:
 
 ```bash
 pip install -r requirements.txt
-python -m analysis.analyse
+python -m analysis.analyse sweep-2025
 python -m pytest
 ```
 
-`analysis.analyse` reads `data/runs.csv` and rebuilds `data/summary.csv`,
-`data/tipping_points.csv` and the figures. To start from a raw BehaviorSpace
-export instead, run `python -m analysis.extract path/to/experiment.csv`
+`analysis.analyse sweep-2025` reads `data/sweep-2025/runs.csv` and rebuilds `data/sweep-2025/summary.csv`,
+`data/sweep-2025/tipping_points.csv` and the figures. To start from a raw BehaviorSpace
+export instead, run `python -m analysis.extract path/to/experiment.csv sweep-2025`
 first; the raw file from 2025 (367 MB) is not in this repository.
 
 ## The 2025 parameter sweep
@@ -60,8 +60,8 @@ settings:
 
 That is 286 combinations with 20 runs each, 5,720 runs in all, each stopped
 after at most 10,000 ticks. The coursework report described a finer grid
-(steps of 1 and 5); the data show the grid above. `data/runs.csv` has one row
-per run and `data/summary.csv` the mean, standard deviation and 95 %
+(steps of 1 and 5); the data show the grid above. `data/sweep-2025/runs.csv` has one row
+per run and `data/sweep-2025/summary.csv` the mean, standard deviation and 95 %
 confidence interval of each outcome per combination.
 
 Outcomes are read at the last recorded tick of each run. NetLogo does not
@@ -112,7 +112,7 @@ point when:
 2. Welch's t-test on the two cells gives p < 0.05 after a Bonferroni
    correction for every neighbouring pair tested in that direction.
 
-Results (`data/tipping_points.csv`):
+Results (`data/sweep-2025/tipping_points.csv`):
 
 | Outcome | Along | Lines with a tipping point | Where |
 |---|---|---|---|
@@ -133,18 +133,18 @@ So this sweep does not support a claim that the model has a tipping point.
 
 ## Figures
 
-![Mean top-restaurant share per combination](figures/heatmap_top-restaurant-share.png)
+![Mean top-restaurant share per combination](figures/sweep-2025/heatmap_top-restaurant-share.png)
 
-![Mean Gini coefficient per combination](figures/heatmap_gini-income.png)
+![Mean Gini coefficient per combination](figures/sweep-2025/heatmap_gini-income.png)
 
 The dashed line marks where the fixed settings changed; orange marks show the
 steps the detector flagged.
 
-![Example runs with 100 customers](figures/time_series_examples.png)
+![Example runs with 100 customers](figures/sweep-2025/time_series_examples.png)
 
 Three runs with 100 customers, one each at `softmax-variance` 0, 10 and 20,
 each the run closest to the median outcome of its combination
-(`data/time_series_examples.csv`). They come from the first group of runs.
+(`data/sweep-2025/time_series_examples.csv`). They come from the first group of runs.
 
 ## Repository layout
 
@@ -152,10 +152,10 @@ each the run closest to the median outcome of its combination
 |---|---|
 | `model/restaurant-ecosystem.nlogox` | the NetLogo model, with the 2025 BehaviorSpace experiment |
 | `analysis/` | extraction, summary, tipping-point detection and figures |
-| `data/runs.csv` | one row per run of the 2025 sweep |
-| `data/summary.csv` | per-combination statistics |
-| `data/tipping_points.csv` | largest step on every grid line and the test results |
-| `data/time_series_examples.csv` | every tick of the three example runs |
+| `data/sweep-2025/runs.csv` | one row per run of the 2025 sweep |
+| `data/sweep-2025/summary.csv` | per-combination statistics |
+| `data/sweep-2025/tipping_points.csv` | largest step on every grid line and the test results |
+| `data/sweep-2025/time_series_examples.csv` | every tick of the three example runs |
 | `tests/` | unit tests, and checks of every number quoted above |
 
 ## Licence
