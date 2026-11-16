@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Raw BehaviorSpace exports are hundreds of MB; keep them out of git.
+raw/
