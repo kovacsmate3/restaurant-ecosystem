@@ -1900,5 +1900,95 @@ foreach (range length cuisines)
         </enumeratedValueSet>
       </constants>
     </experiment>
+    <experiment name="sweep-2026" repetitions="20" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="10000">
+      <setup>random-seed behaviorspace-run-number
+setup</setup>
+      <go>go</go>
+      <metrics>
+        <metric>top-restaurant-share</metric>
+        <metric>gini-income</metric>
+        <metric>surviving-restaurants</metric>
+        <metric>active-influencers</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="grid-size">
+          <value value="128"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="num-influencers">
+          <value value="36"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="meet-radius">
+          <value value="1.5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="hunger-rate">
+          <value value="0.002"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="influencer-price">
+          <value value="800"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="influencer-duration">
+          <value value="1400"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="maintenance-cost">
+          <value value="70"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="total-budget">
+          <value value="10000"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="price-weight">
+          <value value="1.4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="distance-weight">
+          <value value="4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="quality-weight">
+          <value value="1.7"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="debug-mode">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="num-customers">
+          <value value="1"></value>
+          <value value="10"></value>
+          <value value="20"></value>
+          <value value="30"></value>
+          <value value="40"></value>
+          <value value="50"></value>
+          <value value="60"></value>
+          <value value="70"></value>
+          <value value="80"></value>
+          <value value="90"></value>
+          <value value="100"></value>
+          <value value="110"></value>
+          <value value="120"></value>
+          <value value="130"></value>
+          <value value="140"></value>
+          <value value="150"></value>
+          <value value="160"></value>
+          <value value="170"></value>
+          <value value="180"></value>
+          <value value="190"></value>
+          <value value="200"></value>
+          <value value="210"></value>
+          <value value="220"></value>
+          <value value="230"></value>
+          <value value="240"></value>
+          <value value="250"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="softmax-variance">
+          <value value="0"></value>
+          <value value="2"></value>
+          <value value="4"></value>
+          <value value="6"></value>
+          <value value="8"></value>
+          <value value="10"></value>
+          <value value="12"></value>
+          <value value="14"></value>
+          <value value="16"></value>
+          <value value="18"></value>
+          <value value="20"></value>
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
   </experiments>
 </model>

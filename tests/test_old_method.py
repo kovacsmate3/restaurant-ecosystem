@@ -13,7 +13,7 @@ import pandas as pd
 
 from analysis import sweep
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+DATA = Path(__file__).resolve().parent.parent / "data" / "sweep-2025"
 
 
 def old_gradient_tipping_point(summary: pd.DataFrame, outcome: str):

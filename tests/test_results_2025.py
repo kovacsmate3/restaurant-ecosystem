@@ -9,7 +9,7 @@ import pytest
 from analysis import sweep, tipping
 from analysis.analyse import DIRECTIONS
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+DATA = Path(__file__).resolve().parent.parent / "data" / "sweep-2025"
 
 
 @pytest.fixture(scope="module")

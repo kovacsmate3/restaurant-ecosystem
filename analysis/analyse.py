@@ -1,7 +1,10 @@
-"""Rebuild the summary, the tipping-point table and the figures from data/runs.csv.
+"""Rebuild a sweep's summary, tipping-point table and figures from its runs.csv.
+
+Reads data/<sweep>/runs.csv and writes data/<sweep>/summary.csv,
+data/<sweep>/tipping_points.csv and the figures in figures/<sweep>/.
 
 Usage:
-    python -m analysis.analyse
+    python -m analysis.analyse sweep-2026
 """
 
 from __future__ import annotations
@@ -22,9 +25,10 @@ DIRECTIONS = [
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--data", type=Path, default=ROOT / "data")
-    parser.add_argument("--figures", type=Path, default=ROOT / "figures")
+    parser.add_argument("sweep", help="folder name under data/, e.g. sweep-2025 or sweep-2026")
     args = parser.parse_args()
+    args.data = ROOT / "data" / args.sweep
+    args.figures = ROOT / "figures" / args.sweep
 
     runs = pd.read_csv(args.data / "runs.csv")
     summary = sweep.summarise(runs)
