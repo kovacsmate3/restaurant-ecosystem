@@ -62,13 +62,15 @@ def heatmap(
     path: Path,
     settings_change: Optional[Tuple[float, float]] = None,
     tipping: Optional[pd.DataFrame] = None,
+    tipping_source: Optional[str] = None,
 ) -> None:
     """Mean outcome per grid cell, on evenly spaced cells labelled with the real values.
 
     The customer counts are uneven (1, 10, 20, ...), so cells are drawn by
     position and labelled with the actual value. ``settings_change`` draws a
     dashed line between two customer counts; ``tipping`` marks the steps that
-    :func:`analysis.tipping.find_tipping_points` flagged.
+    :func:`analysis.tipping.find_tipping_points` flagged, and
+    ``tipping_source`` names the file they come from in the legend.
     """
     _style()
     grid = summary.pivot(index=sweep.VARIANCE, columns=sweep.CUSTOMERS, values=f"{outcome}_mean").sort_index()
@@ -114,8 +116,10 @@ def heatmap(
                 r = variances.index(row.across_value)
                 x = customers.index(row.to) - 0.5
                 ax.plot([x, x], [r - 0.45, r + 0.45], color=MARK, linewidth=3, solid_capstyle="round")
-        handles.append(Line2D([], [], color=MARK, linewidth=3,
-                              label="tipping step found by the detector (data/tipping_points.csv)"))
+        label = "tipping step found by the detector"
+        if tipping_source:
+            label += f" ({tipping_source})"
+        handles.append(Line2D([], [], color=MARK, linewidth=3, label=label))
 
     if handles:
         ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=1, fontsize=9)

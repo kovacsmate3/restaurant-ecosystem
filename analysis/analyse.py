@@ -57,6 +57,7 @@ def main() -> None:
             summary, outcome, args.figures / f"heatmap_{outcome}.png",
             settings_change=change,
             tipping=found[found["outcome"] == outcome],
+            tipping_source=f"data/{args.sweep}/tipping_points.csv",
         )
     examples = args.data / "time_series_examples.csv"
     if examples.exists():
