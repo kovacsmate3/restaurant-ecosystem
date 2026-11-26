@@ -919,39 +919,22 @@ foreach (range length cuisines)
   </widgets>
   <info>## WHAT IS IT?
 
-(a general understanding of what the model is trying to show or explain)
+Six restaurants compete for customers. Restaurants that have spare cash can hire influencers, who walk around and send customers to them.
 
 ## HOW IT WORKS
 
-(what rules the agents use to create the overall behavior of the model)
+- The restaurants sit on a circle around the centre of the map. `total-budget` is split between them by a softmax over six random numbers drawn from 0 to `softmax-variance`, so at 0 they all start with the same cash.
+- Customers start in the centre and wander. Once hungry, they score every open restaurant on quality, price, distance and cuisine, weighted by their own preferences and by the weight sliders, and walk to the best one. Each visit pays the restaurant 50 to 69.
+- Every 24 ticks each restaurant pays `maintenance-cost`. A restaurant holding more than twice `influencer-price` hires a free influencer for `influencer-duration` ticks. While hired, the influencer sends customers it meets who are getting hungry to that restaurant.
+- A restaurant whose cash reaches zero closes for good. A run stops when at most one restaurant is still open.
 
 ## HOW TO USE IT
 
-(how to use the model, including a description of each of the items in the Interface tab)
-
-## THINGS TO NOTICE
-
-(suggested things for the user to notice while running the model)
-
-## THINGS TO TRY
-
-(suggested things for the user to try to do (move sliders, switches, etc.) with the model)
-
-## EXTENDING THE MODEL
-
-(suggested things to add or change in the Code tab to make the model more complicated, detailed, accurate, etc.)
-
-## NETLOGO FEATURES
-
-(interesting or unusual features of NetLogo that the model uses, particularly in the Code tab; or where workarounds were needed for missing features)
-
-## RELATED MODELS
-
-(models in the NetLogo Models Library and elsewhere which are of related interest)
+Choose `grid-size` (the 2025 sweep used 128), press `setup`, then `go`. The monitors show each restaurant's cash, the richest restaurant and its share of the cash held by the open restaurants, the Gini coefficient of that cash, how many restaurants are still open and how many influencers are free. `debug-mode` prints the agents' decisions to the Command Center.
 
 ## CREDITS AND REFERENCES
 
-(a reference to the model's URL on the web if it has one, as well as any other necessary credits, citations, and links)
+Máté Kovács, 2025, for the Collective Intelligence course of the AI MSc at ELTE, Budapest. The repository's README describes the 2025 parameter sweep and its analysis. MIT licence.
 </info>
   <turtleShapes>
     <shape name="default" rotatable="true" editableColorIndex="0">
