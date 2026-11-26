@@ -88,8 +88,9 @@ and runs 2641 to 5720 (120 to 250 customers) come from two different set-ups:
   the 10,000-tick limit.
 
 Running the saved model file headless on the 128 x 128 map used in 2025
-reproduces the second group, also with 1 and 110 customers. The settings of
-the first group were not recorded.
+reproduces the second group, also with 1 and 110 customers
+(`model/check-saved-settings.xml`, `data/check-saved-settings/runs.csv`).
+The settings of the first group were not recorded.
 
 In the second group, customers start in the centre, move about 0.25 patches
 per tick and the nearest restaurant patch is about 38 patches away, so no
@@ -148,16 +149,42 @@ Three runs with 100 customers, one each at `softmax-variance` 0, 10 and 20,
 each the run closest to the median outcome of its combination
 (`data/sweep-2025/time_series_examples.csv`). They come from the first group of runs.
 
+## Calibration for a 2026 sweep (work in progress)
+
+The settings behind runs 1 to 2640 were not recorded, so the 2025 sweep
+cannot be repeated as it ran. `model/calibration-2026.xml` tries three values
+of `maintenance-cost` (70, 71, 72) and four of `influencer-price` (800, 1000,
+1500, 2000) on the 128 x 128 map, with the other sliders as saved: 20 runs
+each in six cells of the grid (10 and 50 customers, `softmax-variance` 4, 10
+and 20). `analysis/calibrate.py` compares each candidate with the 2025 runs of
+the same cells, using two-sample Kolmogorov-Smirnov tests on the last recorded
+tick and on `top-restaurant-share` at that tick
+(`data/calibration-2026/scores.csv`).
+
+Three candidates pass all 12 of their KS tests at the 5 % level. Maintenance
+cost 70 with influencer price 800 is closest on the last tick (mean KS
+distance 0.19). Every candidate with an influencer price of 1500 or more fails
+at least 4.
+
+The model file's `sweep-2026` experiment repeats the 2025 grid with these two
+values and every other setting fixed, and seeds each run with its run number.
+It has not been run yet, and nothing above depends on it.
+
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `model/restaurant-ecosystem.nlogox` | the NetLogo model, with the 2025 BehaviorSpace experiment |
-| `analysis/` | extraction, summary, tipping-point detection and figures |
+| `model/restaurant-ecosystem.nlogox` | the NetLogo model, with the BehaviorSpace experiments `experiment1` (2025) and `sweep-2026` (not run yet) |
+| `model/check-saved-settings.xml` | a BehaviorSpace run of the saved sliders on the 128 x 128 map |
+| `model/calibration-2026.xml` | the calibration experiment |
+| `analysis/` | extraction, summary, tipping-point detection, calibration scores and figures |
 | `data/sweep-2025/runs.csv` | one row per run of the 2025 sweep |
 | `data/sweep-2025/summary.csv` | per-combination statistics |
 | `data/sweep-2025/tipping_points.csv` | largest step on every grid line and the test results |
 | `data/sweep-2025/time_series_examples.csv` | every tick of the three example runs |
+| `data/check-saved-settings/runs.csv` | one row per run of the saved-sliders check |
+| `data/calibration-2026/runs.csv` | one row per calibration run |
+| `data/calibration-2026/scores.csv` | KS distances and rejected tests per candidate |
 | `tests/` | unit tests, and checks of every number quoted above |
 
 ## Licence
