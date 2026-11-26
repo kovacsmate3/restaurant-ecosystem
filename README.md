@@ -11,8 +11,10 @@ reworked the analysis in November 2026.
 ## How the model works
 
 - Six restaurants (Thai, Mexican, Italian, Japanese, Indian, Greek) sit on a
-  circle around the centre of the map. Each has a price level, a quality
-  between 0.7 and 1, and a cash balance.
+  circle around the centre of the map. Each covers a small disc of patches
+  and has a cash balance. Price level and quality (0.7 to 1) are drawn
+  separately for every patch, and a customer judges a restaurant by one of
+  its patches picked at random.
 - `softmax-variance` sets how unequal the starting cash is. `total-budget` is
   split by a softmax over six random numbers drawn from 0 to
   `softmax-variance`. At 0 every restaurant gets the same amount.
